@@ -1,0 +1,322 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CakeBee - Cakes</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="cart.js"></script>
+    <script src="cakes-page.js" defer></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="home.html">CakeBee</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="cakes.html" class="active">Cakes</a></li>
+        <li><a href="orders.html">Orders</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header class="page-hero page-hero--cakes">
+      <div class="container">
+        <div class="page-hero-content">
+          <h1>Cakes Menu</h1>
+          <p>Search, filter and add your favourites to cart.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="cakes-top">
+          <div>
+            <h2 class="cakes-title">Fresh Cake Menu</h2>
+            <p class="cakes-subtitle">
+              Browse our crafted selection of cake delicacies.
+            </p>
+          </div>
+          <div class="cakes-top-meta">
+            <span id="cakesCount" class="cakes-count" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="cakes-toolbar" role="region" aria-label="Cake search and filters">
+          <div class="cakes-search">
+            <input
+              id="cakeSearch"
+              type="search"
+              inputmode="search"
+              placeholder="Search cakes..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="cakes-chips" aria-label="Cake categories">
+            <button class="chip is-active" type="button" data-category="all">
+              All
+            </button>
+            <button class="chip" type="button" data-category="chocolate">
+              Chocolate
+            </button>
+            <button class="chip" type="button" data-category="fruit">
+              Fruit
+            </button>
+            <button class="chip" type="button" data-category="classic">
+              Classic
+            </button>
+          </div>
+
+          <div class="cakes-sort">
+            <select id="cakeSort" aria-label="Sort cakes">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Rating</option>
+              <option value="name-asc">Name</option>
+            </select>
+          </div>
+
+          <button id="cakesClear" class="link-btn" type="button">Clear</button>
+        </div>
+
+        <div class="cakes-grid" id="cakesGrid">
+          <article
+            class="cake-card"
+            data-category="fruit"
+            data-price="720"
+            data-rating="4"
+          >
+            <img src="images/cake page1 (1).jfif" alt="Strawberry Dream" />
+            <div class="cake-content">
+              <h3 class="cake-name">Strawberry Dream</h3>
+              <p class="small-text">
+                Rich vanilla sponge with fresh strawberries and silky cream.
+              </p>
+              <div class="price">₹720 / kg</div>
+              <div class="star-rating" aria-label="Rating 4 out of 5">★★★★☆</div>
+              <div class="card-footer">
+                <button class="btn cake-add add-to-cart-btn">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="cake-card"
+            data-category="chocolate"
+            data-price="740"
+            data-rating="5"
+          >
+            <img src="images/cake page1 (5).jfif" alt="Choco Fudge Bliss" />
+            <div class="cake-content">
+              <h3 class="cake-name">Choco Fudge Bliss</h3>
+              <p class="small-text">
+                Intense chocolate layers with fudge frosting and chocolate
+                curls.
+              </p>
+              <div class="price">₹740 / kg</div>
+              <div class="star-rating" aria-label="Rating 5 out of 5">★★★★★</div>
+              <div class="card-footer">
+                <button class="btn cake-add add-to-cart-btn">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="cake-card"
+            data-category="classic"
+            data-price="760"
+            data-rating="4"
+          >
+            <img src="images/cake8.jfif" alt="Velvet Elegance" />
+            <div class="cake-content">
+              <h3 class="cake-name">Velvet Elegance</h3>
+              <p class="small-text">
+                Soft red velvet cake with cream cheese frosting.
+              </p>
+              <div class="price">₹760 / kg</div>
+              <div class="star-rating" aria-label="Rating 4 out of 5">★★★★☆</div>
+              <div class="card-footer">
+                <button class="btn cake-add add-to-cart-btn">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="cake-card"
+            data-category="fruit"
+            data-price="780"
+            data-rating="4"
+          >
+            <img
+              src="images/Blues, Nude & Gold Cupcakes.jfif"
+              alt="Fruity Celebration"
+            />
+            <div class="cake-content">
+              <h3 class="cake-name">Fruity Celebration</h3>
+              <p class="small-text">
+                Light sponge with seasonal fruit toppings and whipped cream.
+              </p>
+              <div class="price">₹780 / kg</div>
+              <div class="star-rating" aria-label="Rating 4 out of 5">★★★★☆</div>
+              <div class="card-footer">
+                <button class="btn cake-add add-to-cart-btn">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="cake-card"
+            data-category="chocolate classic"
+            data-price="800"
+            data-rating="5"
+          >
+            <img
+              src="images/WhatsApp Image 2026-03-25 at 7.18.46 PM.jpeg"
+              alt="Black Forest Delight"
+            />
+            <div class="cake-content">
+              <h3 class="cake-name">Black Forest Delight</h3>
+              <p class="small-text">
+                Classic black forest with cherries, cream and chocolate
+                shavings.
+              </p>
+              <div class="price">₹800 / kg</div>
+              <div class="star-rating" aria-label="Rating 5 out of 5">★★★★★</div>
+              <div class="card-footer">
+                <button class="btn cake-add add-to-cart-btn">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="cake-card"
+            data-category="fruit"
+            data-price="750"
+            data-rating="4"
+          >
+            <img src="images/cake page1 (2).jfif" alt="Lemon Butter Cake" />
+            <div class="cake-content">
+              <h3 class="cake-name">Lemon Butter Cake</h3>
+              <p class="small-text">
+                Tangy lemon cake with buttercream frosting and lemon zest.
+              </p>
+              <div class="price">₹750 / kg</div>
+              <div class="star-rating" aria-label="Rating 4 out of 5">★★★★☆</div>
+              <div class="card-footer">
+                <button class="btn cake-add add-to-cart-btn">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="cake-card"
+            data-category="classic"
+            data-price="820"
+            data-rating="5"
+          >
+            <img src="images/cake page1 (3).jfif" alt="Caramel Crunch" />
+            <div class="cake-content">
+              <h3 class="cake-name">Caramel Crunch</h3>
+              <p class="small-text">
+                Buttery caramel cake with crunchy toffee pieces.
+              </p>
+              <div class="price">₹820 / kg</div>
+              <div class="star-rating" aria-label="Rating 5 out of 5">★★★★★</div>
+              <div class="card-footer">
+                <button class="btn cake-add add-to-cart-btn">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="cake-card"
+            data-category="classic"
+            data-price="700"
+            data-rating="4"
+          >
+            <img src="images/cake page1 (4).jfif" alt="Vanilla Rainbow" />
+            <div class="cake-content">
+              <h3 class="cake-name">Vanilla Rainbow</h3>
+              <p class="small-text">
+                Colorful vanilla cake with rainbow sprinkles and fun
+                decorations.
+              </p>
+              <div class="price">₹700 / kg</div>
+              <div class="star-rating" aria-label="Rating 4 out of 5">★★★★☆</div>
+              <div class="card-footer">
+                <button class="btn cake-add add-to-cart-btn">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="cakesEmpty" class="empty-state" hidden>
+          <h3>No cakes found</h3>
+          <p>Try a different search or clear filters.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="floatingCart" class="floating-cart hidden">
+      <button id="proceedToPayBtn" class="proceed-to-pay-btn">
+        <span class="cart-total">Proceed to Pay</span>
+        <span class="cart-amount">₹0</span>
+      </button>
+    </div>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>About CakeBee</h3>
+          <p>
+            Made with real ingredients and creative style for every celebration.
+          </p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="cakes.html">Cakes</a></li>
+            <li><a href="orders.html">Orders</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>📍 87 Sugar Street, Sankarankovil, TN</p>
+          <p>📞 +91 98765 43210</p>
+          <p>✉️ support@cakebee.com</p>
+        </div>
+        <div>
+          <h3>Follow Us</h3>
+          <div class="social-icons">
+            <span class="social-icon">F</span><span class="social-icon">I</span
+            ><span class="social-icon">T</span
+            ><span class="social-icon">Y</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 CakeBee. All rights reserved.</div>
+    </footer>
+  </body>
+</html>

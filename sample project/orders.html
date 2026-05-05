@@ -1,0 +1,160 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CakeBee - Orders</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="cart.js"></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="home.html">CakeBee</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="cakes.html">Cakes</a></li>
+        <li><a href="orders.html" class="active">Orders</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <section class="section orders">
+      <div class="container">
+        <div class="section-title">
+          <h2>Your Shopping Cart</h2>
+          <p>Review your selected cakes and place your order.</p>
+        </div>
+
+        <div class="orders-layout">
+          <div class="orders-card orders-main">
+            <div class="orders-main-head">
+              <div>
+                <h3 class="orders-main-title">Items</h3>
+                <p class="small-text">Update quantity or remove items.</p>
+              </div>
+              <div class="orders-main-actions">
+                <a class="link-btn" href="cakes.html">Add More</a>
+                <button class="link-btn danger" type="button" data-cart-action="clear">
+                  Clear Cart
+                </button>
+              </div>
+            </div>
+
+            <div class="order-header">
+              <span class="item-name">Cake</span>
+              <span class="item-qty">Qty</span>
+              <span class="item-price">Subtotal</span>
+              <span class="item-remove">Remove</span>
+            </div>
+
+            <!-- Cart items will be dynamically inserted here -->
+            <div id="cartItemsContainer"></div>
+
+            <div id="ordersEmpty" class="empty-state" hidden>
+              <h3>Your cart is empty</h3>
+              <p>Pick something sweet from our menu.</p>
+              <a class="btn" href="cakes.html">Explore Cakes</a>
+            </div>
+          </div>
+
+          <aside class="orders-side">
+            <div class="orders-card summary-card">
+              <h3>Order Summary</h3>
+              <div class="summary-row">
+                <span>Items</span><span id="orderItemCount">0</span>
+              </div>
+              <div class="summary-row">
+                <span>Subtotal</span><span id="orderSubtotal">₹0</span>
+              </div>
+              <div class="summary-row">
+                <span>Delivery</span><span id="orderDelivery">Free</span>
+              </div>
+              <div class="summary-total">
+                <span>Total</span><span id="orderTotal">₹0</span>
+              </div>
+            </div>
+
+            <form id="checkoutForm" class="form-card checkout-form">
+              <h3>Delivery Details</h3>
+              <input
+                id="custName"
+                type="text"
+                placeholder="Full Name"
+                autocomplete="name"
+                required
+              />
+              <input
+                id="custPhone"
+                type="tel"
+                placeholder="Phone Number"
+                autocomplete="tel"
+                required
+              />
+              <textarea
+                id="custAddress"
+                placeholder="Delivery Address"
+                rows="3"
+                autocomplete="street-address"
+                required
+              ></textarea>
+              <select id="payMethod" aria-label="Payment method" required>
+                <option value="COD">Cash on Delivery</option>
+                <option value="UPI">UPI</option>
+              </select>
+              <button type="submit" class="place-order-btn">Place Order</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-container">
+        <div class="footer-section">
+          <h3>About CakeBee</h3>
+          <p>
+            We bake fresh, delicious cakes with love and deliver them right to
+            your doorstep.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="cakes.html">Cakes</a></li>
+            <li><a href="orders.html">Orders</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p>Email: support@cakebee.com</p>
+          <p>Phone: +91 98765 43210</p>
+          <p>Address: Sankarankovil, Tamil Nadu</p>
+        </div>
+        <div class="footer-section">
+          <h3>Stay Updated</h3>
+          <form action="#">
+            <input type="email" placeholder="Enter your email" required />
+            <button type="submit" class="subscribe-button">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CakeBee. All rights reserved.</p>
+      </div>
+    </footer>
+
+  
+    <div id="floatingCart" class="floating-cart hidden">
+      <button id="proceedToPayBtn" class="proceed-to-pay-btn">
+        <span class="cart-total">Proceed to Pay</span>
+        <span class="cart-amount">₹0</span>
+      </button>
+    </div>
+  </body>
+</html>
+
+
